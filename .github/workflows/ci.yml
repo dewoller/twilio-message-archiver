@@ -1,0 +1,17 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      # The live-Twilio tests in test/e2e.test.ts skip themselves when
+      # TWILIO_* credentials are absent, so CI runs only the offline suite.
+      - run: bun install --frozen-lockfile
+      - run: bun test
